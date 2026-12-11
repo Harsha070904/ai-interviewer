@@ -168,6 +168,7 @@ async function openDemoExperience() {
   document.getElementById("demo-start-actions").hidden = true;
   document.getElementById("demo-resume-review").hidden = true;
   document.getElementById("demo-answer-form").hidden = false;
+  document.getElementById("demo-answer-input").maxLength = 80;
   document.getElementById("demo-answer-input").placeholder = "Type your name...";
   show("demo");
   await waitForDemoTyping();
@@ -292,6 +293,10 @@ document.getElementById("demo-answer-form").addEventListener("submit", async (ev
   const input = document.getElementById("demo-answer-input");
   const answer = input.value.trim();
   if (!answer) return;
+  if (answer.length > 10000) {
+    appendDemoMessage("Bhoomi", "Please keep your response under 10,000 characters.");
+    return;
+  }
   const submit = event.currentTarget.querySelector("button");
   submit.disabled = true;
   appendDemoMessage(state.demoName || "You", answer);
@@ -323,6 +328,7 @@ document.getElementById("demo-answer-form").addEventListener("submit", async (ev
     state.demoStage = "role";
     await waitForDemoTyping();
     appendDemoMessage("Bhoomi", `Lovely to meet you, ${state.demoName}! Which job role are you preparing for?`);
+    input.maxLength = 120;
     input.placeholder = "e.g. Python Developer";
   } else if (state.demoStage === "role") {
     state.demoRole = answer;
@@ -442,6 +448,7 @@ document.getElementById("demo-start-interview").addEventListener("click", async 
     document.getElementById("demo-start-actions").hidden = true;
     document.getElementById("demo-answer-form").hidden = false;
     document.getElementById("demo-answer-input").placeholder = "Type your answer here...";
+    document.getElementById("demo-answer-input").maxLength = 10000;
     document.getElementById("demo-answer-input").focus();
     const first = await request(`/sessions/${state.sessionId}/start`, { method: "POST" });
     state.currentQuestion = first;
@@ -648,6 +655,10 @@ document.getElementById("answer-form").addEventListener("submit", async (event) 
   const input = document.getElementById("answer-input");
   const answer = input.value.trim();
   if (!answer) return;
+  if (answer.length > 10000) {
+    alert("Please keep your response under 10,000 characters.");
+    return;
+  }
   const submit = event.currentTarget.querySelector("button");
   submit.disabled = true;
   const history = document.getElementById("chat-history");
