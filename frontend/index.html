@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Interviewer</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="AI Interviewer home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 10h8M8 14h5M7 4h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4l-4 3v-3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/></svg>
+        </span>
+        <span>AI Interviewer</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Primary navigation">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#why-ai">Why AI Interviewer</a>
+        <button class="nav-auth" type="button" data-auth-route="login">Log in</button>
+        <button class="nav-auth nav-auth-primary" type="button" data-auth-route="signup">Create account</button>
+        <button class="nav-dashboard" type="button" data-dashboard>Go to Dashboard <span aria-hidden="true">→</span></button>
+      </nav>
+      <div class="dashboard-tools">
+        <button id="back-to-home" type="button" title="Back to home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+          <span>Home</span>
+        </button>
+        <span class="account-identity"><span class="account-avatar" aria-hidden="true">A</span><span id="candidate-identity">Interview workspace</span></span>
+        <button id="logout-button" class="logout-button" type="button" title="Sign out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="m15 16 4-4-4-4M8 12h11"/></svg>
+          <span>Sign out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="landing" class="screen active" aria-label="AI Interviewer landing page">
+      <div id="top" class="hero-section">
+        <div class="hero-grid page-shell">
+          <div class="hero-copy">
+            <p class="eyebrow">YOUR NEXT INTERVIEW STARTS HERE</p>
+            <h1>Don't Just Prepare for Interviews. <span>Experience Them.</span></h1>
+            <p class="hero-lede">Meet your personal AI interviewer. Upload your resume, choose your interview style, and experience a realistic 5-minute mock interview designed around your dream job role.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" type="button" data-dashboard>Start Your Interview <span aria-hidden="true">→</span></button>
+              <a class="button button-secondary" href="#how-it-works">See How It Works</a>
+              <button class="button button-tertiary" type="button" data-demo>Try Demo</button>
+            </div>
+            <div class="trust-list" aria-label="Key benefits">
+              <span><i data-icon="check"></i>Resume-Based Questions</span>
+              <span><i data-icon="check"></i>Video & Text Interviews</span>
+              <span><i data-icon="check"></i>Instant AI Feedback</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="Illustrative mock interview interface">
+            <div class="preview-window">
+              <div class="preview-topbar">
+                <div class="window-dots"><span></span><span></span><span></span></div>
+                <span>Live interview</span>
+                <span class="preview-time"><i data-icon="clock"></i>05:00</span>
+              </div>
+              <div class="preview-body">
+                <div class="avatar-panel">
+                  <div class="avatar-orb"><span>AI</span></div>
+                  <span class="online-dot">Bhoomi · AI Interviewer</span>
+                </div>
+                <div class="interview-conversation">
+                  <div class="mode-chip"><i data-icon="message"></i>Text Interview</div>
+                  <p class="question-label">INTERVIEWER</p>
+                  <h3>Explain a project you have worked on and your contribution.</h3>
+                  <label>YOUR RESPONSE</label>
+                  <div class="response-box">I built a task management API using Python and SQL...</div>
+                </div>
+              </div>
+              <div class="preview-progress"><span class="active"></span><span class="active"></span><span class="active"></span><span></span><span></span></div>
+            </div>
+            <div class="score-preview" aria-label="Illustrative completed interview score">
+              <div class="score-preview-head"><span><i data-icon="check-circle"></i>INTERVIEW COMPLETED</span></div>
+              <p>Your Score</p>
+              <strong>82<span>/100</span></strong>
+              <div class="sample-bars">
+                <div><span>Communication</span><b>85</b></div>
+                <div><span>Technical Knowledge</span><b>80</b></div>
+                <div><span>Problem Solving</span><b>82</b></div>
+              </div>
+              <small>Illustrative sample UI</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="problem-section section-space" aria-labelledby="problem-title">
+        <div class="page-shell">
+          <div class="section-heading centered">
+            <h2 id="problem-title">Preparing for interviews shouldn't feel like guessing.</h2>
+            <p>Reading interview questions is one thing. Knowing how you'll respond when someone actually asks them is another.</p>
+          </div>
+          <div class="problem-grid">
+            <article><i data-icon="layers"></i><h3>Generic Preparation</h3><p>Most interview preparation resources offer the same questions to everyone, regardless of their resume or target role.</p></article>
+            <article><i data-icon="message-question"></i><h3>No Personalised Feedback</h3><p>Without meaningful feedback, it is difficult to understand what went well and what needs improvement.</p></article>
+            <article><i data-icon="route"></i><h3>Unclear Next Steps</h3><p>Knowing your weaknesses is useful. Knowing exactly what to learn and build next is even better.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="process-section section-space" aria-labelledby="process-title">
+        <div class="page-shell">
+          <div class="section-heading centered">
+            <p class="section-kicker">THE PROCESS</p>
+            <h2 id="process-title">From Resume to Interview-Ready.</h2>
+            <p>Your entire mock interview journey, simplified into four steps.</p>
+          </div>
+          <div class="process-grid">
+            <article><div class="step-head"><span>STEP 01</span><i data-icon="file-text"></i></div><h3>Upload Your Resume</h3><p>Share your resume and let AI understand your education, projects, experience, and technical skills.</p></article>
+            <article><div class="step-head"><span>STEP 02</span><i data-icon="video-message"></i></div><h3>Choose Your Interview Style</h3><p>Select a realistic video interview with an AI interviewer or practise through a conversational text interview.</p></article>
+            <article><div class="step-head"><span>STEP 03</span><i data-icon="messages"></i></div><h3>Take Your 5-Minute Interview</h3><p>Answer personalised questions based on your target role and resume in a focused, realistic interview session.</p></article>
+            <article><div class="step-head"><span>STEP 04</span><i data-icon="chart"></i></div><h3>Get Your AI Scorecard</h3><p>Receive your overall score, answer-by-answer feedback, missing skills, and one recommended project to build next.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="features-section section-space" aria-labelledby="features-title">
+        <div class="page-shell">
+          <div class="section-heading">
+            <p class="section-kicker">FEATURES</p>
+            <h2 id="features-title">More than just another mock interview.</h2>
+            <p>Every part of the experience is designed to help you understand where you stand and what to improve.</p>
+          </div>
+          <div class="feature-grid">
+            <article><i data-icon="brain"></i><h3>Resume Intelligence</h3><p>Your interview begins with your resume. AI analyses your profile to understand your skills, projects, education, and experience.</p></article>
+            <article><i data-icon="conversation"></i><h3>Two Ways to Practise</h3><p>Choose between a conversational text interview or an AI-powered video interview with a virtual interviewer.</p></article>
+            <article><i data-icon="target"></i><h3>Role-Specific Questions</h3><p>Practise questions tailored to your selected job role and the information available in your resume.</p></article>
+            <article><i data-icon="list-check"></i><h3>Answer-by-Answer Feedback</h3><p>Understand what you did well, what was missing, and how you could improve every response.</p></article>
+            <article><i data-icon="gap"></i><h3>Personalised Skill Gap Analysis</h3><p>Identify important skills for your target role that are missing or not demonstrated in your resume.</p></article>
+            <article><i data-icon="folder-plus"></i><h3>Your Next Project Recommendation</h3><p>Get one personalised project idea that can help strengthen your portfolio and demonstrate the skills you need.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="modes-section section-space" aria-labelledby="modes-title">
+        <div class="page-shell">
+          <div class="section-heading centered">
+            <p class="section-kicker">INTERVIEW MODES</p>
+            <h2 id="modes-title">Practice your way. Build your confidence.</h2>
+          </div>
+          <div class="mode-panels">
+            <article class="mode-panel video-mode">
+              <div class="mode-copy"><span class="mode-label">01 / VIDEO MODE</span><h3>Face Your Interview.</h3><p>Practise answering questions in a realistic video interview experience with an AI-powered virtual interviewer.</p><button type="button" class="text-link" data-dashboard>Explore Video Interview <span>→</span></button></div>
+              <div class="video-preview">
+                <div class="video-avatar"><span class="avatar-face">AI</span><span class="calling-badge">AI-Powered Video Experience</span></div>
+                <div class="media-controls"><i data-icon="video"></i><i data-icon="mic"></i></div>
+              </div>
+            </article>
+            <article class="mode-panel text-mode">
+              <div class="mode-copy"><span class="mode-label">02 / TEXT MODE</span><h3>Think. Type. Improve.</h3><p>Prefer typing? Have a natural text conversation with your AI interviewer and receive detailed feedback on your answers.</p><button type="button" class="text-link" data-dashboard>Explore Text Interview <span>→</span></button></div>
+              <div class="chat-preview">
+                <div class="chat-bubble ai"><b>Bhoomi</b><p>Tell me about a project you have built.</p></div>
+                <div class="chat-bubble candidate"><b>Your response</b><p>I developed a REST API that handles task workflows...</p></div>
+                <span class="chat-label"><i data-icon="message"></i>Interactive AI Chat</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="scorecard-section section-space" aria-labelledby="scorecard-title">
+        <div class="page-shell">
+          <div class="section-heading centered">
+            <p class="section-kicker">THE SCORECARD</p>
+            <h2 id="scorecard-title">The interview ends. Your growth plan begins.</h2>
+            <p>Don't walk away with just a score. Walk away knowing exactly what to improve next.</p>
+          </div>
+          <div class="scorecard-dashboard">
+            <div class="scorecard-main">
+              <div class="overall-score"><span>Overall Score</span><strong>82 <small>/ 100</small></strong><em>Sample result</em></div>
+              <div class="answer-feedback"><span class="card-label">ANSWER FEEDBACK</span><h3>Explain a project you have worked on and your contribution.</h3><p>You explained the project objective clearly. Improve your answer by highlighting your individual contribution, technical decisions, and the outcome.</p></div>
+            </div>
+            <div class="scorecard-side">
+              <div class="skill-gaps"><span class="card-label">SKILL GAP ANALYSIS</span><small>Illustrative examples</small>
+                <div><span>Python</span><b class="demonstrated">Demonstrated</b></div>
+                <div><span>SQL</span><b class="needs">Needs improvement</b></div>
+                <div><span>Problem Solving</span><b class="demonstrated">Demonstrated</b></div>
+                <div><span>API Integration</span><b class="missing">Not demonstrated</b></div>
+              </div>
+              <div class="project-recommendation"><span class="card-label">PERSONALISED PROJECT IDEA</span><h3>Build a REST API-Based Task Management Application</h3><p>A practical project to strengthen your API development, backend programming, and database integration skills.</p></div>
+            </div>
+          </div>
+          <p class="scorecard-key-message">Know your score. Understand your gaps. Discover your next step.</p>
+        </div>
+      </section>
+
+      <section id="why-ai" class="why-section section-space" aria-labelledby="why-title">
+        <div class="page-shell why-grid">
+          <div><p class="section-kicker">WHY AI INTERVIEWER</p><h2 id="why-title">Built for students stepping into their careers.</h2></div>
+          <div class="why-content">
+            <h3>Your preparation should be as unique as your resume.</h3>
+            <p>Every student has a different journey. Different projects, different skills, different experiences. AI Interviewer uses your resume and target role to create a more personalised interview practice experience.</p>
+            <div class="benefits">
+              <span><i data-icon="check-circle"></i>Resume-aware preparation.</span>
+              <span><i data-icon="check-circle"></i>A focused 5-minute practice session.</span>
+              <span><i data-icon="check-circle"></i>Transparent, actionable feedback.</span>
+              <span><i data-icon="check-circle"></i>A practical next step for skill development.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-section">
+        <div class="closing-inner page-shell">
+          <div><h2>Your Next Opportunity Deserves Better Preparation.</h2><p>Take five minutes to understand your strengths, discover your gaps, and prepare for the career you're working towards.</p></div>
+          <div class="closing-action"><button class="button button-white" type="button" data-dashboard>Start Your Free Interview <span>→</span></button><small>Upload your resume. Choose your interview. Get your scorecard.</small></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="page-shell footer-grid">
+          <div class="footer-brand"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 10h8M8 14h5M7 4h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4l-4 3v-3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/></svg></span><span>AI Interviewer</span></a><p>Practise smarter. Understand your strengths. Keep improving.</p></div>
+          <div><h3>Product</h3><a href="#how-it-works">How It Works</a><a href="#features">Features</a><a href="#modes-title">Interview Modes</a></div>
+          <div><h3>Get Started</h3><button type="button" data-dashboard>Go to Dashboard</button><button type="button" data-dashboard>Start Interview</button></div>
+          <div><h3>Technology</h3><span>Python</span><span>Groq</span><span>Streamlit</span><span>Beyond Presence</span></div>
+        </div>
+        <div class="page-shell footer-bottom"><p>© 2026 AI Interviewer. Built to help students prepare with confidence.</p><button id="privacy-button" type="button">Privacy & data</button></div>
+      </footer>
+    </section>
+
+    <section id="login" class="screen auth-screen">
+      <div class="auth-page">
+        <div class="auth-panel">
+          <div class="auth-heading">
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1>Sign in to your account.</h1>
+            <p>Pick up your interview preparation right where you left off.</p>
+          </div>
+          <form id="login-form" class="auth-form">
+            <label>Email address
+              <input name="email" type="email" autocomplete="username" required maxlength="254" placeholder="you@example.com">
+            </label>
+            <label>Password
+              <input name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Enter your password">
+            </label>
+            <p id="login-error" class="auth-error" role="alert"></p>
+            <button class="primary auth-submit" type="submit">Sign In <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="auth-divider"><span>or</span></div>
+          <button class="auth-demo-button" type="button" data-demo>Try Demo <span>Explore without an account →</span></button>
+          <p class="auth-switch">New to AI Interviewer? <button type="button" data-auth-route="signup">Create an account</button></p>
+        </div>
+        <p class="auth-footnote">Your interview data is private to your account. Avoid uploading sensitive personal information.</p>
+      </div>
+    </section>
+
+    <section id="signup" class="screen auth-screen">
+      <div class="auth-page">
+        <div class="auth-panel">
+          <div class="auth-heading">
+            <p class="eyebrow">START PRACTISING</p>
+            <h1>Create your account.</h1>
+            <p>One account for your personalised interview practice.</p>
+          </div>
+          <form id="signup-form" class="auth-form">
+            <label>Full name
+              <input name="full_name" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Your name">
+            </label>
+            <label>Email address
+              <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+            </label>
+            <label>Password
+              <input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" placeholder="At least 12 characters">
+            </label>
+            <label>Confirm password
+              <input name="password_confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="128" placeholder="Re-enter your password">
+            </label>
+            <p class="auth-password-note">Use at least 12 characters for a stronger password.</p>
+            <p id="signup-error" class="auth-error" role="alert"></p>
+            <button class="primary auth-submit" type="submit">Create Account <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="auth-divider"><span>or</span></div>
+          <button class="auth-demo-button" type="button" data-demo>Try Demo <span>Explore without an account →</span></button>
+          <p class="auth-switch">Already have an account? <button type="button" data-auth-route="login">Sign in</button></p>
+        </div>
+        <p class="auth-footnote">We use your account to keep your interview sessions separate and secure.</p>
+      </div>
+    </section>
+
+    <section id="demo" class="screen">
+      <div class="demo-shell">
+        <div class="chat-panel demo-chat-panel">
+          <div class="chat-heading demo-chat-heading">
+            <span class="bhoomi-avatar" aria-label="Bhoomi, AI interviewer">
+              <img src="/assets/bhoomi-avatar.svg" alt="Bhoomi, AI interviewer">
+            </span>
+            <div><strong>Bhoomi</strong><small><span class="presence-dot"></span>AI Interviewer · Live Session</small></div>
+            <button id="demo-home" class="chat-end-button" type="button" title="Return home">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+              <span>Home</span>
+            </button>
+          </div>
+          <div id="demo-chat-history" class="chat-history demo-chat-history" aria-live="polite"></div>
+          <form id="demo-answer-form" class="answer-form demo-answer-form">
+            <label for="demo-answer-input" class="sr-only">Your answer</label>
+            <textarea id="demo-answer-input" minlength="2" maxlength="120" rows="2" placeholder="Type your answer here..." required></textarea>
+            <button class="primary" type="submit">Continue <span aria-hidden="true">→</span></button>
+          </form>
+          <div id="demo-resume-actions" class="demo-resume-actions" hidden>
+            <label class="demo-upload-button">
+              <input id="demo-resume-file" type="file" accept=".pdf,application/pdf">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg>
+              Upload Resume
+            </label>
+            <button id="demo-skip-resume" class="secondary" type="button">Skip for Now</button>
+          </div>
+          <div id="demo-resume-review" class="demo-resume-review" hidden>
+            <span id="demo-resume-filename" class="demo-resume-filename"></span>
+            <button id="demo-analyze-resume" class="primary" type="button">Upload &amp; Analyse</button>
+          </div>
+          <div id="demo-start-actions" class="demo-start-actions" hidden>
+            <button id="demo-start-interview" class="primary" type="button">Start Demo Interview <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="candidate" class="screen">
+      <div class="stepper" aria-label="Interview setup progress"><span data-progress-step="1">01 <b>Details</b></span><span data-progress-step="2">02 <b>Resume</b></span><span data-progress-step="3">03 <b>Interview</b></span><span data-progress-step="4">04 <b>Results</b></span></div>
+      <form id="candidate-form" class="panel">
+        <div class="form-heading"><p class="eyebrow">STEP 01 · YOUR DETAILS</p><h1>Let's get to know you.</h1><p>Tell us a little about yourself so we can personalise your interview experience.</p></div>
+        <label>Full name
+          <input name="candidate_name" minlength="2" maxlength="80" required autocomplete="name">
+        </label>
+        <label>Job role applying for
+          <input name="target_role" minlength="2" maxlength="120" required placeholder="Python Developer">
+        </label>
+        <div class="form-grid">
+          <label>Experience level
+            <select name="experience_level">
+              <option>Fresher</option>
+              <option>0-2 years</option>
+              <option>3-5 years</option>
+              <option>5+ years</option>
+            </select>
+          </label>
+          <label>Interview focus
+            <select name="interview_focus">
+              <option>Mixed</option>
+              <option>Technical</option>
+              <option>HR/Behavioural</option>
+            </select>
+          </label>
+        </div>
+        <p class="form-helper">Your information helps us personalise your mock interview.</p>
+        <p class="consent-copy">Please do not include sensitive personal information in your resume or answers.</p>
+        <div class="form-submit"><button class="primary" type="submit">Continue to Resume <span aria-hidden="true">→</span></button></div>
+      </form>
+    </section>
+
+    <section id="resume" class="screen">
+      <div class="stepper" aria-label="Interview setup progress"><span data-progress-step="1">01 <b>Details</b></span><span data-progress-step="2">02 <b>Resume</b></span><span data-progress-step="3">03 <b>Interview</b></span><span data-progress-step="4">04 <b>Results</b></span></div>
+      <form id="resume-form" class="panel">
+        <div class="form-heading"><p class="eyebrow">STEP 02 · YOUR EXPERIENCE</p><h1>Let's understand your experience.</h1><p>Upload your resume so your AI interviewer can prepare questions based on your skills, projects, and experience.</p></div>
+        <label class="upload-zone" for="resume-file">
+          <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></span>
+          <strong>Upload your resume</strong>
+          <span>Choose a PDF file or drag and drop it here.</span>
+          <small>PDF only · Maximum 5 MB · Text-based PDF</small>
+          <input id="resume-file" name="file" type="file" accept=".pdf,application/pdf" required>
+        </label>
+        <div id="selected-file" class="selected-file" hidden aria-live="polite">
+          <span class="selected-pdf">PDF</span>
+          <span class="selected-file-copy"><strong id="selected-file-name"></strong><small id="selected-file-size"></small></span>
+          <button id="replace-resume" class="selected-file-action" type="button">Replace file</button>
+        </div>
+        <div id="resume-progress-note" class="resume-progress-note" hidden><span class="mini-spinner"></span><span><strong>Analysing your resume...</strong><small>Your AI interviewer is reviewing your skills, education, projects, and experience.</small></span></div>
+        <div id="resume-status" class="status" aria-live="polite"></div>
+        <div class="form-submit"><button class="primary" type="submit">Upload &amp; Analyse Resume <span aria-hidden="true">→</span></button></div>
+      </form>
+    </section>
+
+    <section id="review" class="screen">
+      <div class="stepper" aria-label="Interview setup progress"><span data-progress-step="1">01 <b>Details</b></span><span data-progress-step="2">02 <b>Resume</b></span><span data-progress-step="3">03 <b>Interview</b></span><span data-progress-step="4">04 <b>Results</b></span></div>
+      <div class="panel">
+        <div class="form-heading"><p class="eyebrow">RESUME ANALYSIS</p><h1>Your experience, understood.</h1><p>Review the information found in your resume before choosing an interview style.</p></div>
+        <div id="analysis-view" class="analysis-view"></div>
+        <div class="button-row">
+          <button id="reupload" class="secondary" type="button">Re-upload resume</button>
+          <button id="choose-mode" class="primary" type="button">Continue to Interview <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="mode" class="screen">
+      <div class="stepper" aria-label="Interview setup progress"><span data-progress-step="1">01 <b>Details</b></span><span data-progress-step="2">02 <b>Resume</b></span><span data-progress-step="3">03 <b>Interview</b></span><span data-progress-step="4">04 <b>Results</b></span></div>
+      <div class="panel">
+        <div class="form-heading"><p class="eyebrow">STEP 03 · YOUR PRACTICE</p><h1>Your interview starts here.</h1><p>Choose how you would like to practise today.</p></div>
+        <div class="mode-grid">
+          <button class="mode-card" data-mode="text" type="button">
+            <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/><path d="M8 9h8M8 13h5"/></svg></span>
+            <span class="mode-card-label">AI CHAT EXPERIENCE</span>
+            <strong>Text Interview</strong>
+            <span>Practise your responses through an interactive AI conversation.</span>
+            <span class="mode-card-action">Start Text Interview <b aria-hidden="true">→</b></span>
+          </button>
+          <button class="mode-card" data-mode="video" type="button">
+            <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span>
+            <span class="mode-card-label">AI-POWERED AVATAR</span>
+            <strong>Video Interview</strong>
+            <span>Experience a realistic conversation with your AI interviewer.</span>
+            <span class="mode-card-action">Start Video Interview <b aria-hidden="true">→</b></span>
+          </button>
+        </div>
+        <p id="video-status" class="status"></p>
+      </div>
+    </section>
+
+    <section id="interview" class="screen">
+      <div class="stepper" aria-label="Interview setup progress"><span data-progress-step="1">01 <b>Details</b></span><span data-progress-step="2">02 <b>Resume</b></span><span data-progress-step="3">03 <b>Interview</b></span><span data-progress-step="4">04 <b>Results</b></span></div>
+      <div class="interview-layout">
+        <div class="chat-panel">
+          <div class="chat-heading">
+            <span class="bhoomi-avatar" aria-label="Bhoomi, AI interviewer">
+              <img src="/assets/bhoomi-avatar.svg" alt="Bhoomi, AI interviewer">
+            </span>
+            <div><strong>Bhoomi</strong><small><span class="presence-dot"></span>AI interviewer · Live session</small></div>
+            <p id="question-count" class="question-count" aria-live="polite"></p>
+            <span id="progress-list" hidden></span>
+            <button id="end-interview" class="chat-end-button" type="button" title="End interview">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>
+              <span>End</span>
+            </button>
+          </div>
+          <div id="chat-history" class="chat-history" aria-live="polite"></div>
+          <form id="answer-form" class="answer-form">
+            <label for="answer-input" class="sr-only">Your answer</label>
+            <textarea id="answer-input" minlength="1" maxlength="10000" rows="3" placeholder="Type your answer..." required></textarea>
+            <button class="primary" type="submit">Submit answer</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="video-room" class="screen">
+      <div class="stepper" aria-label="Interview setup progress"><span data-progress-step="1">01 <b>Details</b></span><span data-progress-step="2">02 <b>Resume</b></span><span data-progress-step="3">03 <b>Interview</b></span><span data-progress-step="4">04 <b>Results</b></span></div>
+      <div class="workspace-heading"><p class="eyebrow">STEP 03 · VIDEO INTERVIEW</p><h1>Your interview starts here.</h1><p>Connect with your AI interviewer when you're ready.</p></div>
+      <div class="panel video-panel">
+        <div class="video-stage">
+          <iframe
+            id="managed-video-frame"
+            title="Beyond Presence AI interviewer"
+            allow="camera; microphone; autoplay; fullscreen"
+            referrerpolicy="no-referrer"
+          ></iframe>
+          <p id="connection-state" class="status" role="status">Review the microphone notice, then start the video interview.</p>
+        </div>
+        <div id="video-consent-panel">
+          <p class="consent-copy">
+            Beyond Presence hosts the video call and processes your microphone audio. Its service may retain audio and transcripts;
+            the app retrieves the transcript and saves answers for scoring. The call may request camera access too; this app does not
+            turn your camera on itself. Only allow camera access if you are comfortable with the provider using it during the call.
+            Interview questions and spoken answers are sent to Groq through your configured API key. Deleting this app session cannot
+            delete a transcript already stored by Beyond Presence. Read the
+            <a href="https://docs.bey.dev/production/privacy" target="_blank" rel="noopener noreferrer">Beyond Presence privacy details</a>.
+          </p>
+          <label class="video-consent">
+            <input id="video-mic-consent" type="checkbox">
+            I agree to share my microphone audio and interview answers with Beyond Presence and Groq. I understand the call may also request camera access through my browser.
+          </label>
+          <button id="start-video" class="primary" type="button">Start Beyond Presence video interview</button>
+        </div>
+        <div class="video-controls">
+          <button id="enable-video-mic" class="secondary" type="button" disabled>
+            Open call to enable microphone
+          </button>
+          <button id="end-video-interview" class="secondary" type="button" disabled>I ended the call — save my answers</button>
+          <button id="use-text-fallback" class="primary" type="button">Use text interview instead</button>
+        </div>
+        <p id="video-mic-help" class="privacy-note">
+          If access is blocked in the video panel, open the call separately and allow microphone access for bey.chat in your browser. Allow camera access only if you are comfortable sharing it. If you previously blocked either permission, change bey.chat's permissions in your browser's site settings, then reload the call. Use the call controls there to end it; spoken answers are saved after transcript sync.
+        </p>
+      </div>
+    </section>
+
+    <section id="processing" class="screen">
+      <div class="stepper" aria-label="Interview setup progress"><span data-progress-step="1">01 <b>Details</b></span><span data-progress-step="2">02 <b>Resume</b></span><span data-progress-step="3">03 <b>Interview</b></span><span data-progress-step="4">04 <b>Results</b></span></div>
+      <div class="processing panel">
+        <div class="spinner"></div>
+        <h2>Preparing your feedback</h2>
+        <p>Evaluating your answers against the practice rubric...</p>
+      </div>
+    </section>
+
+    <section id="results" class="screen">
+      <div class="stepper" aria-label="Interview setup progress"><span data-progress-step="1">01 <b>Details</b></span><span data-progress-step="2">02 <b>Resume</b></span><span data-progress-step="3">03 <b>Interview</b></span><span data-progress-step="4">04 <b>Results</b></span></div>
+      <div class="results-header">
+        <div>
+          <p class="eyebrow">STEP 04 · YOUR SCORECARD</p>
+          <h1 id="result-role">Your interview is complete.</h1>
+          <p>Here's what went well, what you can improve, and what to focus on next.</p>
+        </div>
+        <button id="print-report" class="secondary" type="button">Print report</button>
+      </div>
+      <div id="results-content"></div>
+      <div class="button-row">
+        <button id="delete-session" class="danger-link" type="button">Delete session data</button>
+        <button id="new-interview" class="primary" type="button">Start a new interview</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog" class="dialog-card">
+      <h2 id="dialog-title">Confirm</h2>
+      <p id="dialog-message"></p>
+      <div class="button-row">
+        <button value="cancel" class="secondary">Cancel</button>
+        <button id="dialog-confirm" value="confirm" class="primary">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="/js/app.js"></script>
+</body>
+</html>

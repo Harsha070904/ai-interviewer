@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Bhoomi, professional AI interviewer</title>
+  <rect width="64" height="64" rx="32" fill="#eef4ff"/>
+  <circle cx="32" cy="27" r="13" fill="#d3a181"/>
+  <path d="M18.5 27.5C18.5 14.8 24.8 9 32.2 9c8.2 0 13.8 5.8 13.8 15.4-4.2-1.2-7.8-4.2-9.8-8.2-3.9 5.2-9.8 8.7-17.7 11.3Z" fill="#2f241f"/>
+  <path d="M19 27c1.1 11 5.4 17.3 13 17.3S43.9 38 45 27c-3.4 2.1-7.7 3.2-13 3.2S22.4 29.1 19 27Z" fill="#ddb08c"/>
+  <circle cx="27" cy="28" r="1.2" fill="#263143"/>
+  <circle cx="37" cy="28" r="1.2" fill="#263143"/>
+  <path d="M27.5 34c2.8 2.2 6.2 2.2 9 0" fill="none" stroke="#8d5a46" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M12 64c1.2-11.4 8.4-17 20-17s18.8 5.6 20 17Z" fill="#2563eb"/>
+  <path d="M26 47.5 32 54l6-6.5" fill="#fff"/>
+</svg>
