@@ -78,3 +78,19 @@ Use `DELETE /api/v1/sessions/{session_id}` to remove associated data.
 ```bash
 pytest -q
 ```
+
+## Streamlit entry point
+
+The native Streamlit entry point is [streamlit_app.py](streamlit_app.py). It reuses
+the existing SQLAlchemy models and interview, resume, Groq, scoring, and Beyond
+Presence services. The existing FastAPI entry point remains at
+[app/main.py](app/main.py).
+
+```powershell
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+For Streamlit Community Cloud, set the repository main file to
+`streamlit_app.py` and configure provider credentials in App Settings → Secrets.
+The secret names are listed in [.streamlit/secrets.toml.example](.streamlit/secrets.toml.example).

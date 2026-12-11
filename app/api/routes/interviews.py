@@ -27,22 +27,9 @@ def prepare_interview(
     session = get_session_or_404(db, session_id, principal.id)
     resume = db.query(Resume).filter(Resume.session_id == session_id).first()
     if not resume:
-        if not principal.is_demo:
-            state_error("RESUME_REQUIRED", "Upload a resume before preparing the interview.")
-        analysis = {
-            "professional_summary": "",
-            "skills": [],
-            "education": [],
-            "experience": [],
-            "projects": [],
-            "unclear_items": [],
-        }
-    else:
-        try:
-            analysis = ResumeService(db).analyse_resume(resume, session.target_role, session.experience_level)
-        except Exception as exc:
-            raise HTTPException(status_code=502, detail={"code": "PROVIDER_ERROR", "message": f"Interview preparation failed: {str(exc)}"})
+        state_error("RESUME_REQUIRED", "Upload a resume before preparing the interview.")
     try:
+        analysis = ResumeService(db).analyse_resume(resume, session.target_role, session.experience_level)
         questions = InterviewService(db).prepare(session, analysis)
     except Exception as exc:
         raise HTTPException(status_code=502, detail={"code": "PROVIDER_ERROR", "message": f"Interview preparation failed: {str(exc)}"})
