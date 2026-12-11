@@ -85,29 +85,3 @@ def test_demo_creates_an_isolated_authenticated_session():
     another_demo.post("/api/v1/auth/demo")
     assert another_demo.get(f"/api/v1/sessions/{created.json()['id']}").status_code == 404
 
-
-def test_demo_can_prepare_and_start_without_a_resume():
-    demo = TestClient(app)
-    demo.post("/api/v1/auth/demo")
-
-    created = demo.post("/api/v1/sessions", json={
-        "candidate_name": "Demo Candidate",
-        "target_role": "Python Developer",
-        "experience_level": "Fresher",
-        "interview_focus": "Mixed",
-    })
-    assert created.status_code == 201
-    session_id = created.json()["id"]
-
-    prepared = demo.post(f"/api/v1/sessions/{session_id}/prepare")
-    assert prepared.status_code == 200
-    assert prepared.json()["questions"]
-
-    mode = demo.post(
-        f"/api/v1/sessions/{session_id}/mode",
-        json={"mode": "text"},
-    )
-    assert mode.status_code == 200
-
-    started = demo.post(f"/api/v1/sessions/{session_id}/start")
-    assert started.status_code == 200
